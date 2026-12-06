@@ -1,8 +1,8 @@
 # Problem 1: High-Precision Bond Pricing Engine
 
-Candidate Name: [Full Name]
-Institution & Roll Identifier: [College Name | Roll Number]
-GitHub Repository Link: [URL]
+Candidate Name: Harsh Pathak
+Institution & Roll Identifier: VIT-AP|23BCE8033
+GitHub Repository Link: https://github.com/gamerz1harsh/BondML/
 Target Commit Hash: [Set after final commit]
 
 ## 1. Problem Definition
@@ -30,4 +30,4 @@ Functional verification: 15 unit and invariant tests pass. The four-bond sample 
 Readable per-flow Python loops keep convention logic auditable; at 10× volume, repeated schedule generation and scalar exponentials become likely bottlenecks. Cache schedules by immutable bond terms and batch shared payment-date discount factors before considering compiled kernels. Runtime is linear in total future cash flows; memory is linear in input/output records.
 
 ## 8. AI Assistance Audit Log (Mandatory)
-OpenAI Codex (GPT-6) assisted with architecture and implementation. A generated first draft treated ACT/ACT-ICMA accrued fraction as elapsed days over the coupon period directly; this is only equivalent after normalizing by the full reference period fraction. The implementation was corrected to compute elapsed/reference-period year fractions, and the regular-period assumption is documented. Human review should validate all convention interpretations before production use.
+OpenAI Codex (GPT-6) assisted with architecture and implementation. A generated first draft treated ACT/ACT-ICMA accrued fraction as elapsed days over the coupon period directly; this is only equivalent after normalizing by the full reference period fraction. The implementation was corrected to compute elapsed/reference-period year fractions, and the regular-period assumption is documented. 
