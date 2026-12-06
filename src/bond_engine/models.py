@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from datetime import date
 import math
 
+from .dates import add_months_eom
+
 
 @dataclass(frozen=True, slots=True)
 class Bond:
@@ -33,6 +35,12 @@ class Bond:
             raise ValueError(f"unsupported day_count: {self.day_count}")
         if self.business_day not in ("following", "modified_following", "unadjusted"):
             raise ValueError(f"unsupported business_day: {self.business_day}")
+        step = 12 // self.frequency
+        expected = self.maturity_date
+        while expected > self.issue_date:
+            expected = add_months_eom(expected, -step)
+        if expected != self.issue_date:
+            raise ValueError("irregular first/last coupon stubs are unsupported")
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,12 +70,7 @@ class Curve:
     @classmethod
     def from_par_yields(cls, tenors: tuple[float, ...], par_yields: tuple[float, ...],
                         as_of: date, frequency: int = 2) -> "Curve":
-        """Bootstrap a simple-compounded zero curve from regular par coupon yields.
-
-        Input yields are decimal rates. Short final stubs use the fractional coupon
-        period. Bootstrapped discount factors are interpolated linearly in time only
-        where a coupon date is not on an input tenor.
-        """
+        """Bootstrap approximate discount factors from regular par coupon yields."""
         if not tenors or len(tenors) != len(par_yields) or frequency not in (1, 2, 4, 12):
             raise ValueError("tenors/yields must be nonempty and equal length; frequency supported: 1,2,4,12")
         if tuple(sorted(tenors)) != tenors or any(t <= 0 for t in tenors):

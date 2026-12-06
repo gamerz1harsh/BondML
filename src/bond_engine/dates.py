@@ -12,9 +12,19 @@ def add_months(day: date, months: int) -> date:
     return date(year, month, min(day.day, last))
 
 
+def add_months_eom(day: date, months: int) -> date:
+    """Add months while keeping an end-of-month anchor at month-end."""
+    result = add_months(day, months)
+    if day.day == monthrange(day.year, day.month)[1]:
+        return result.replace(day=monthrange(result.year, result.month)[1])
+    return result
+
+
 def adjust_business_day(day: date, convention: str) -> date:
     if convention == "unadjusted" or day.weekday() < 5:
         return day
+    if convention not in ("following", "modified_following"):
+        raise ValueError(f"unsupported business-day convention: {convention}")
     adjusted = day
     while adjusted.weekday() >= 5:
         adjusted += timedelta(days=1)
@@ -36,7 +46,7 @@ def coupon_schedule(issue: date, maturity: date, frequency: int, convention: str
     dates = [maturity]
     current = maturity
     while True:
-        prior = add_months(current, -step)
+        prior = add_months_eom(current, -step)
         if prior <= issue:
             break
         dates.append(prior)
