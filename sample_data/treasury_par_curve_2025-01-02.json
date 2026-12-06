@@ -1,0 +1,36 @@
+{
+  "source": "U.S. Treasury Daily Treasury Par Yield Curve Rates",
+  "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+  "as_of": "2025-01-02",
+  "units": "percent per annum, par yields; not zero rates",
+  "tenors_years": [
+    0.08333333333333333,
+    0.16666666666666666,
+    0.25,
+    0.3333333333333333,
+    0.5,
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    20,
+    30
+  ],
+  "par_yields_percent": [
+    4.45,
+    4.36,
+    4.36,
+    4.31,
+    4.25,
+    4.17,
+    4.25,
+    4.29,
+    4.38,
+    4.47,
+    4.57,
+    4.86,
+    4.79
+  ]
+}
